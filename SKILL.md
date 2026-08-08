@@ -9,6 +9,24 @@ Stop handing the user a file path and a paragraph. Render the document as an
 annotated page with margin threads, and answer their comments live while they
 read.
 
+## Where the scripts are
+
+Every command below uses `$RP`. Set it once per session, first thing:
+
+```bash
+RP=~/.claude/skills/red-pen
+```
+
+If this skill was loaded from somewhere else, use the **base directory printed
+when the skill loaded** instead. Verify before relying on it:
+
+```bash
+test -f "$RP/scripts/redpen.py" && echo ok
+```
+
+If that fails, do not hunt for it — fall back to the plain terminal message
+(see **When it fails**).
+
 ## When this fires
 
 1. **The spec-review gate** in `superpowers:brainstorming` — instead of
@@ -54,7 +72,7 @@ Slugs come from each `##` heading: lowercased, punctuation collapsed to `-`.
 `## 4. The pipeline` → `4-the-pipeline`. To check them:
 
 ```bash
-python3 -c "import sys;sys.path.insert(0,'$SKILL/scripts');import doc;print([s['slug'] for s in doc.split_sections(open('SPEC').read())])"
+python3 -c "import sys;sys.path.insert(0,'$RP/scripts');import doc;print([s['slug'] for s in doc.split_sections(open('SPEC').read())])"
 ```
 
 **Rules that matter:**
@@ -72,7 +90,7 @@ python3 -c "import sys;sys.path.insert(0,'$SKILL/scripts');import doc;print([s['
 ## Step 2 — Open it
 
 ```bash
-python3 "$SKILL/scripts/redpen.py" open <spec.md> --annotations <annotations.json>
+python3 "$RP/scripts/redpen.py" open <spec.md> --annotations <annotations.json>
 ```
 
 It prints one JSON line — `{"url", "port", "state_dir"}` — then blocks until the
@@ -167,7 +185,7 @@ feedback.
 Take their answer, and close the page so it stops claiming to be live:
 
 ```bash
-python3 "$SKILL/scripts/redpen.py" close --reason terminal
+python3 "$RP/scripts/redpen.py" close --reason terminal
 ```
 
 ## When it fails
