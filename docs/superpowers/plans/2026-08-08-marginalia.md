@@ -461,7 +461,7 @@ test("empty selection yields null anchor", () => {
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `node --test tests/`
+Run: `node --test "tests/*.test.mjs"`
 Expected: FAIL — cannot resolve `../assets/anchor.js`
 
 - [ ] **Step 3: Implement**
@@ -548,7 +548,7 @@ function overlap(a, b) {
 
 - [ ] **Step 4: Run to verify it passes**
 
-Run: `node --test tests/`
+Run: `node --test "tests/*.test.mjs"`
 Expected: PASS, 8 tests
 
 - [ ] **Step 5: Commit**
@@ -1386,7 +1386,7 @@ Expected: PASS, 4 tests
 
 - [ ] **Step 5: Full suite green**
 
-Run: `python3 -m unittest discover -s tests -v && node --test tests/`
+Run: `python3 -m unittest discover -s tests -v && node --test "tests/*.test.mjs"`
 Expected: all Python tests pass, all 8 Node tests pass
 
 - [ ] **Step 6: Commit**
@@ -1528,7 +1528,7 @@ ls -l ~/.claude/skills/marginalia
 
 - [ ] **Step 3: Full suite green one last time**
 
-Run: `python3 -m unittest discover -s tests -v && node --test tests/`
+Run: `python3 -m unittest discover -s tests -v && node --test "tests/*.test.mjs"`
 Expected: everything passes
 
 - [ ] **Step 4: Commit and push**
