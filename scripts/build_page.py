@@ -24,7 +24,10 @@ def _json_island(obj):
     return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def build(md_path, ann_path, out_path, title=None):
+def compose(md_path, ann_path, title=None):
+    """Build the page's data payload. Separate from render so callers that
+    need the payload (the CLI, to seed the review) don't parse it back out of
+    the HTML."""
     md_path = pathlib.Path(md_path)
     md = md_path.read_text()
 
@@ -34,6 +37,12 @@ def build(md_path, ann_path, out_path, title=None):
     m = H1.search(md)
     data["title"] = title or (m.group(1) if m else md_path.stem)
     data["path"] = str(md_path)
+    return data
+
+
+def build(md_path, ann_path, out_path, title=None, data=None):
+    if data is None:
+        data = compose(md_path, ann_path, title)
 
     # anchor.js is an ES module for the Node tests and a classic script here.
     anchor_js = (ASSETS / "anchor.js").read_text().replace("export function",
