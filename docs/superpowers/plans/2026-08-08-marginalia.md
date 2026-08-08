@@ -1572,9 +1572,68 @@ Task 5's tests. `makeAnchor`/`resolveAnchor` match between Task 3 and Task 7.5.
 One inconsistency found and fixed: Task 4's tests call `add_comment_to` for
 follow-ups, which was missing from the interface block and has been added.
 
+## Round two — the change strip (spec §4.10)
+
+Folded into Tasks 2, 7, and 9 rather than deferred. The architecture makes it
+small: it is one more annotation block, rendered where the decisions block goes.
+
+**Task 2 addition.** `annotations.json` gains an optional `changes` array:
+
+```json
+{
+  "changes": [
+    {
+      "raised": "Why does the composer charge zero?",
+      "action": "Made the delay configurable and left the charge at zero.",
+      "actioned": true,
+      "anchor": "3-the-provider-seam"
+    },
+    {
+      "raised": "Drop the Batch API from Phase 2.",
+      "action": "Kept it — batch is the only thing that gets a 4,000-word article under $0.10.",
+      "actioned": false,
+      "anchor": "7-phasing"
+    }
+  ]
+}
+```
+
+Merge validates it exactly as `decisions` is validated: entries without
+`raised` are dropped, unknown anchors become `null`, and an empty or absent
+array renders nothing. Add these tests to `tests/test_annotations.py`:
+
+```python
+def test_changes_pass_through_with_actioned_flag(self):
+    d = merge(split_sections(MD), {"changes": [
+        {"raised": "R1", "action": "A1", "actioned": True, "anchor": "1-one"}]})
+    self.assertTrue(d["changes"][0]["actioned"])
+    self.assertEqual(d["changes"][0]["anchor"], "1-one")
+
+def test_change_without_raised_is_dropped(self):
+    self.assertEqual(merge(split_sections(MD),
+                           {"changes": [{"action": "A"}]})["changes"], [])
+
+def test_actioned_defaults_false_when_absent(self):
+    d = merge(split_sections(MD), {"changes": [{"raised": "R", "action": "A"}]})
+    self.assertFalse(d["changes"][0]["actioned"])
+
+def test_absent_changes_is_empty_list(self):
+    self.assertEqual(merge(split_sections(MD), {})["changes"], [])
+```
+
+**Task 7 addition (new step 4b).** When `changes` is non-empty, render the strip
+in the decisions block's position and suppress the decisions block — round two
+is about what changed, not about re-litigating the original calls. Each row:
+the point raised, what was done, and a deep link to the anchor. Actioned rows
+carry a `--ok` check; unactioned rows carry a `--warn` dot and read as a
+statement of reasoning, not an apology. The rail badge shows `N changes` instead
+of `N decisions`.
+
+**Task 9 addition.** On the `changes` verdict, `SKILL.md` directs Claude to
+revise the spec, commit, then rebuild with a `changes` array covering **every**
+point raised — including the ones it declined, with the reason. Leaving a point
+out of the strip is the one failure mode that would make round two useless.
+
 ## Deferred to v1.1
 
-- **Round two / the change strip** (spec §4.10). `Request changes` in v1 revises
-  the spec and rebuilds the page fresh; the annotated "here is what I did about
-  each point" strip is a distinct feature and deserves its own plan.
 - Syntax highlighting, multiple reviewers, review history UI (spec §9).
