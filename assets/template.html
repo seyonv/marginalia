@@ -1607,7 +1607,9 @@
           (open || D.decisions.length) +
           '</span><span class="l">' +
           (open
-            ? "open decision" + (open === 1 ? "" : "s") + " need you"
+            ? open === 1
+              ? "open decision needs you"
+              : "open decisions need you"
             : "all decisions answered") +
           "</span></button>";
       }
