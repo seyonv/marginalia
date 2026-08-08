@@ -1,6 +1,6 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Marginalia</title>
+<title>Red Pen</title>
 <style>
   :root {
     --bg: #faf9f5;
@@ -1021,12 +1021,12 @@
   /*ANCHOR*/
 </script>
 <script>
-  window.MARGINALIA = /*DATA*/;
+  window.REDPEN = /*DATA*/;
 </script>
 <script>
   (function () {
     "use strict";
-    var D = window.MARGINALIA;
+    var D = window.REDPEN;
     var API = location.protocol === "file:" ? null : "";
     var S = {
       version: -1,
@@ -1585,7 +1585,7 @@
       var open = D.decisions.filter(function (d) {
         return !answered(d.id);
       }).length;
-      var h = '<div><div class="railbrand">Marginalia</div>';
+      var h = '<div><div class="railbrand">Red Pen</div>';
       h += '<div class="railtitle">' + esc(D.title) + "</div>";
       h +=
         '<div class="railpath">' +
@@ -1716,7 +1716,7 @@
         ],
       }[S.status] || ["Closed", "This review is no longer live."];
       $end.innerHTML =
-        '<div><div class="mk">Marginalia</div><h2>' +
+        '<div><div class="mk">Red Pen</div><h2>' +
         esc(copy[0]) +
         "</h2><p>" +
         esc(copy[1]) +

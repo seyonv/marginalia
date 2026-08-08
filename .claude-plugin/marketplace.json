@@ -1,12 +1,12 @@
 {
-  "name": "marginalia",
+  "name": "red-pen",
   "owner": { "name": "Seyon Vasantharajan" },
   "metadata": {
-    "description": "Marginalia — stop reviewing specs in a pager. Read them in the margin, and argue with them live."
+    "description": "Red Pen — stop reviewing specs in a pager. Read them in the margin, and argue with them live."
   },
   "plugins": [
     {
-      "name": "marginalia",
+      "name": "red-pen",
       "source": "./",
       "description": "Review a spec or plan in the margin instead of the terminal. Renders the document as an annotated page with the author's own open decisions surfaced first, takes comments on any sentence, and answers them live while you read.",
       "license": "MIT"

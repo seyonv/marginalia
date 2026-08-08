@@ -1,18 +1,12 @@
 {
-  "name": "marginalia",
+  "name": "red-pen",
   "version": "1.0.0",
   "description": "Review a spec or plan in the margin instead of the terminal. Renders the document as an annotated page with the author's own open decisions surfaced first, takes comments on any sentence, and answers them live while you read.",
   "author": {
     "name": "Seyon Vasantharajan"
   },
-  "homepage": "https://github.com/seyonv/marginalia",
-  "repository": "https://github.com/seyonv/marginalia",
+  "homepage": "https://github.com/seyonv/red-pen",
+  "repository": "https://github.com/seyonv/red-pen",
   "license": "MIT",
-  "keywords": [
-    "spec",
-    "review",
-    "plan",
-    "annotation",
-    "brainstorming"
-  ]
+  "keywords": ["spec", "review", "plan", "annotation", "brainstorming"]
 }

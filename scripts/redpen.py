@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Marginalia CLI.
+"""Red Pen CLI.
 
-    marginalia.py open <spec.md> [--annotations a.json] [--no-browser]
-    marginalia.py close [--reason terminal|stale]
+    redpen.py open <spec.md> [--annotations a.json] [--no-browser]
+    redpen.py close [--reason terminal|stale]
 
 `open` builds the page, starts the server, prints one JSON line describing
 where it is, and then blocks until the review is submitted. `close` ends
@@ -26,7 +26,7 @@ from state import Review  # noqa: E402
 
 
 def home_root():
-    return pathlib.Path.home() / ".claude" / "marginalia"
+    return pathlib.Path.home() / ".claude" / "red-pen"
 
 
 def project_slug(spec):
@@ -64,7 +64,7 @@ def close_current(reason):
 def cmd_open(args):
     spec = pathlib.Path(args.spec)
     if not spec.is_file():
-        print(f"marginalia: spec not found: {spec}", file=sys.stderr)
+        print(f"red-pen: spec not found: {spec}", file=sys.stderr)
         return 2
 
     # Only one live review at a time; the previous page must stop claiming to
@@ -85,7 +85,7 @@ def cmd_open(args):
     try:
         srv = serve_mod.start(review, str(state_dir), port=args.port)
     except OSError as e:
-        print(f"marginalia: {e}", file=sys.stderr)
+        print(f"red-pen: {e}", file=sys.stderr)
         return 3
 
     (home_root() / "current.json").write_text(json.dumps({
@@ -119,7 +119,7 @@ def cmd_close(args):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="marginalia")
+    p = argparse.ArgumentParser(prog="red-pen")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     o = sub.add_parser("open")

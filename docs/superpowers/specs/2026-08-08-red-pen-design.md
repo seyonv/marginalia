@@ -1,4 +1,4 @@
-# Marginalia — reviewing a spec in the margin, not the terminal
+# Red Pen — reviewing a spec in the margin, not the terminal
 
 A skill that turns "please review this and tell me if you want changes" into a
 live, beautiful page you can skim in a minute or argue with for twenty.
@@ -26,7 +26,7 @@ skim path. To find the part you disagree with, you read all of it.
 **Engaging costs a context switch.** Reacting to §4.2 means typing a message
 that describes where §4.2 is, because there is no way to point.
 
-Marginalia fixes all three by rendering the spec as an annotated document with
+Red Pen fixes all three by rendering the spec as an annotated document with
 margin threads, and by holding a live channel open so a comment gets answered
 in about three seconds.
 
@@ -238,9 +238,9 @@ document hunting for their own feedback.
 ### 5.1 Repo layout
 
 ```
-~/Desktop/repos/marginalia/
+~/Desktop/repos/red-pen/
   SKILL.md                   trigger + workflow instructions for Claude
-  README.md                  npx skills add seyonv/marginalia
+  README.md                  npx skills add seyonv/red-pen
   LICENSE                    MIT
   .claude-plugin/
     plugin.json
@@ -254,7 +254,7 @@ document hunting for their own feedback.
   tests/
 ```
 
-Review state lives in `~/.claude/marginalia/<project>/<slug>/`, never inside the
+Review state lives in `~/.claude/red-pen/<project>/<slug>/`, never inside the
 user's repo — no `.gitignore` to edit, no risk of committing review chatter.
 
 ### 5.2 The server is the only writer
@@ -367,7 +367,7 @@ skill fires without being asked:
 - Before `ExitPlanMode` — build the page, take the review, then exit plan mode
   with the **revised** plan
 
-Plus `/marginalia <file>` for any document on demand.
+Plus `/red-pen <file>` for any document on demand.
 
 **Muting is session-scoped natural language only.** `skip reviews` /
 `auto-approve everything` stops the pages; `let me review this one` restores
@@ -402,10 +402,10 @@ and drive it through `/browse` to verify rendering and the full comment → repl
 
 Mirrors `padawan-no-more`:
 
-- `README.md` opening with `npx skills add seyonv/marginalia`
+- `README.md` opening with `npx skills add seyonv/red-pen`
 - MIT `LICENSE`
 - `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
-- Symlinked to `~/.claude/skills/marginalia` for local use
+- Symlinked to `~/.claude/skills/red-pen` for local use
 
 ## 9. Out of scope for v1
 

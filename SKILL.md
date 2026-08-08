@@ -1,9 +1,9 @@
 ---
-name: marginalia
-description: Use when about to ask the user to review a spec, design doc, or implementation plan — including the superpowers:brainstorming spec-review gate, superpowers:writing-plans output, and before calling ExitPlanMode. Also use when the user asks to review a markdown document in a page, or says "open this for review", "let me mark this up", "review it in the margin", "marginalia". Do NOT use when the user has said "skip reviews", "auto-approve everything", or "don't stop for me" this session.
+name: red-pen
+description: Use when about to ask the user to review a spec, design doc, or implementation plan — including the superpowers:brainstorming spec-review gate, superpowers:writing-plans output, and before calling ExitPlanMode. Also use when the user asks to review a markdown document in a page, or says "open this for review", "let me mark this up", "review it in the margin", "red-pen". Do NOT use when the user has said "skip reviews", "auto-approve everything", or "don't stop for me" this session.
 ---
 
-# Marginalia
+# Red Pen
 
 Stop handing the user a file path and a paragraph. Render the document as an
 annotated page with margin threads, and answer their comments live while they
@@ -17,7 +17,7 @@ read.
    `docs/superpowers/plans/`.
 3. **Before `ExitPlanMode`** — build the page, take the review, then exit plan
    mode with the _revised_ plan.
-4. **On request** — `/marginalia <file>`, or any document the user asks to mark up.
+4. **On request** — `/red-pen <file>`, or any document the user asks to mark up.
 
 ## Muting
 
@@ -72,7 +72,7 @@ python3 -c "import sys;sys.path.insert(0,'$SKILL/scripts');import doc;print([s['
 ## Step 2 — Open it
 
 ```bash
-python3 "$SKILL/scripts/marginalia.py" open <spec.md> --annotations <annotations.json>
+python3 "$SKILL/scripts/redpen.py" open <spec.md> --annotations <annotations.json>
 ```
 
 It prints one JSON line — `{"url", "port", "state_dir"}` — then blocks until the
@@ -167,7 +167,7 @@ feedback.
 Take their answer, and close the page so it stops claiming to be live:
 
 ```bash
-python3 "$SKILL/scripts/marginalia.py" close --reason terminal
+python3 "$SKILL/scripts/redpen.py" close --reason terminal
 ```
 
 ## When it fails
@@ -180,7 +180,7 @@ debug it.
 ## Notes
 
 - Only one review is live at a time; opening a new one closes the old one.
-- State lives in `~/.claude/marginalia/<project>/<spec>/`, never in the user's
+- State lives in `~/.claude/red-pen/<project>/<spec>/`, never in the user's
   repo. Nothing to `.gitignore`.
 - The page is self-contained. If the server dies the file still renders from
   disk, read-only.

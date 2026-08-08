@@ -53,7 +53,7 @@ def build_tmp(md=MD, ann=ANN):
 
 
 def payload(html):
-    m = re.search(r"window\.MARGINALIA\s*=\s*(\{.*?\});", html, re.S)
+    m = re.search(r"window\.REDPEN\s*=\s*(\{.*?\});", html, re.S)
     assert m, "no data island found"
     return json.loads(m.group(1))
 

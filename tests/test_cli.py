@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CLI = ROOT / "scripts" / "marginalia.py"
+CLI = ROOT / "scripts" / "redpen.py"
 
 
 def run(args, home, check=True):
@@ -37,7 +37,7 @@ class TestOpen(unittest.TestCase):
     def test_state_dir_is_outside_the_project(self):
         out = run_open(self.md, self.home)
         self.assertNotIn(str(self.proj), out["state_dir"])
-        self.assertIn(".claude/marginalia", out["state_dir"])
+        self.assertIn(".claude/red-pen", out["state_dir"])
 
     def test_state_dir_is_named_for_the_spec(self):
         out = run_open(self.md, self.home)
@@ -68,7 +68,7 @@ class TestOpen(unittest.TestCase):
 
     def test_current_pointer_is_written(self):
         out = run_open(self.md, self.home)
-        cur = json.loads((self.home / ".claude" / "marginalia" / "current.json").read_text())
+        cur = json.loads((self.home / ".claude" / "red-pen" / "current.json").read_text())
         self.assertEqual(cur["url"], out["url"])
 
 

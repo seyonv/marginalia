@@ -1,97 +1,98 @@
 <div align="center">
 
-# Marginalia
+# Red Pen
 
-**Stop reviewing specs in a pager. Read them in the margin, and argue with them live.**
+**Your agent writes a spec. Instead of a wall of markdown in the terminal,
+it opens a page you can skim in a minute — and argue with, live.**
 
 ```bash
-npx skills add seyonv/marginalia
+npx skills add seyonv/red-pen
 ```
 
 </div>
 
 ---
 
+<img src="docs/screenshots/hero.png" alt="The Red Pen review page: title, an honest lede, and three open decisions surfaced above the document" width="100%" />
+
+## The problem
+
 Here is how a coding agent hands you a 334-line spec today:
 
 > Spec written and committed to `docs/superpowers/specs/2026-08-07-the-source-in-two-registers-design.md.`
 >
-> Self-review caught three things a fixture provider would otherwise have hidden, now written into Phase 1 explicitly: the on-add toggle **ships defaulting to "ask"** (automatic has to be chosen, so nobody's first month in Phase 2 is a surprise bill), `FixtureComposer` takes a **configurable delay and charges zero** so the queue and the growing state get genuinely exercised rather than skipped past instantly, and `⌘⌥3` gets checked against `HotkeyCollision` before it's bound.
+> Self-review caught three things a fixture provider would otherwise have hidden, now written into Phase 1 explicitly: the on-add toggle **ships defaulting to "ask"**, `FixtureComposer` takes a **configurable delay and charges zero**, and `⌘⌥3` gets checked against `HotkeyCollision` before it's bound.
 >
 > Please review it and tell me if you want changes before I write out the implementation plan.
 
-Three things are wrong with that.
+You now have three bad options: read all 334 lines, skim and hope, or type
+"looks good" and find out later.
 
-**The review is buried in the message.** The genuinely useful content is the
-middle paragraph — three judgment calls a human might reverse. It arrives as
-prose, in a terminal, and scrolls away.
+| What's wrong                            | Why it matters                                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **The review is buried in the message** | The useful part is the middle paragraph — three judgment calls you might reverse. It arrives as prose and scrolls away. |
+| **There's no skim path**                | To find the part you disagree with, you read the whole thing.                                                           |
+| **You can't point at anything**         | Reacting to §4.2 means typing a message that _describes where §4.2 is_.                                                 |
 
-**Reviewing means reading 334 lines of markdown in a pager.** There is no skim
-path. To find the part you disagree with, you read all of it.
+## What Red Pen does instead
 
-**Engaging costs a context switch.** Reacting to §4.2 means typing a message
-that _describes where §4.2 is_, because there is no way to point.
+It doesn't just render your markdown prettier. Before opening anything, the
+agent reads its own document and writes an **annotation layer**. That layer is
+the entire point:
 
-Marginalia replaces that message with this:
+**1. A one-line summary under every section.** Nine of them tell you the whole
+spec. This is the skim path.
 
-![The review page: title, honest lede, and the three open decisions surfaced first](docs/screenshots/hero.png)
+**2. The open decisions, pulled to the top.** Every place the agent picked one
+of two defensible options, written as a real question with its recommendation
+and three buttons. That buried paragraph becomes the first thing you see.
 
-## What it does, exactly
+**3. An honest lede** on what's actually risky, so you know where to spend
+attention.
 
-It does not just render your markdown. Before opening anything, the agent reads
-its own document and writes an **annotation layer** — and that layer is the
-whole point.
+> **The rule that makes it work:** if there are no real open decisions, the block
+> doesn't render at all. A page that always shows three decisions teaches you to
+> ignore them.
 
-- **A one-line summary under every section.** Nine of them tell you the whole
-  spec. This is the skim path.
-- **The open decisions, surfaced first.** Every place the author picked one of
-  two defensible options, written as a real question with a recommendation and
-  three chips. That buried paragraph becomes the first thing on the page.
-- **An honest lede** on what is actually risky, so you know where to spend
-  attention.
+## Two ways to review
 
-The rule that makes it work: **if there are no real open decisions, the block
-does not render.** A page that always shows three decisions teaches you to
-ignore them.
+### The one-minute path
 
-## Two ways through it
+Read the decision cards. `Yes, ship it` on two, `Discuss` on one. Each answer
+collapses the card to a single line and ticks the counter down. Skim the section
+summaries in the rail. Approve. Done.
 
-**The thirty-second path.** Read three decision cards. `Yes, ship it` on two,
-`Discuss` on one. Answered cards collapse to a line and the counter ticks down.
-Skim nine section summaries. Approve.
+<img src="docs/screenshots/decisions.png" alt="An answered decision collapsed to one line with a green check, and the rail counter decremented from 3 to 2" width="100%" />
 
-![Answered decisions collapse to a single line and the rail counter decrements](docs/screenshots/decisions.png)
+### The deep path
 
-**The deep path.** Select any sentence. A coral pill appears; `c` opens a thread
-in the margin with your selection quoted above the box. Type, `⌘↵`.
+Select any sentence in the document. A pill appears — click it or press `c`.
+A thread opens in the margin with your selection quoted above the box. Type,
+press `⌘↵`.
 
-Within about three seconds the agent answers — in the thread, not the terminal —
-and says plainly whether it is changing the spec or defending the choice.
+**The agent answers in about three seconds — in the thread, not the terminal.**
+It says plainly whether it's changing the spec or defending the choice.
 
-![A live margin thread anchored to the underlined phrase it is about](docs/screenshots/thread.png)
+<img src="docs/screenshots/thread.png" alt="A live margin thread anchored by a hairline to the underlined phrase it refers to, showing the user's question and Claude's reply with Change it / Fine as is buttons" width="100%" />
 
-Two chips sit under the reply: `Change it` and `Fine as is`. **Whichever you
-press is what gets recorded.** The agent's prose is reasoning; your chip is the
-decision. A persuasive reply cannot count itself as your agreement.
+Two buttons sit under the reply: `Change it` and `Fine as is`.
 
-## Requesting changes
+> **Your button is what gets recorded — never the agent's reply.** Its prose is
+> reasoning; your click is the decision. A persuasive answer can't count itself
+> as your agreement.
 
-`Request changes` sends the agent off to revise. Round two opens with a **change
-strip** where the decisions were: every point you raised, what was done about
-it, and a link to the changed text. Points that were _declined_ are listed too,
-with the reason — so you never re-read a document hunting for your own feedback.
+## Using it
 
-## Making it stop
+Once installed, it fires on its own. You don't type anything.
 
-Say so:
+| When                                           | What happens                                           |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| Your agent finishes a **spec or design doc**   | Page opens instead of the "please review it" message   |
+| Your agent finishes an **implementation plan** | Same                                                   |
+| Your agent is about to **exit plan mode**      | Page opens first; it exits with the _revised_ plan     |
+| You ask for it                                 | `/red-pen docs/specs/my-thing.md` on any markdown file |
 
-> skip reviews · auto-approve everything · don't stop for me on this one
-
-That holds for the rest of the session. `let me review this one` brings it back.
-
-There is no config file and no size threshold, which is deliberate: the terminal
-message carries the off-switch on its third line, every time, so it is reachable
-at exactly the moment you're annoyed by it.
+When it opens, your terminal gets three lines and nothing else:
 
 ```
 Spec written → docs/superpowers/specs/2026-08-08-….md
@@ -99,11 +100,42 @@ Review open  → http://localhost:7654   (3 decisions need you)
               or just tell me here — say "skip reviews" and I'll stop opening these.
 ```
 
+### Making it stop
+
+Just say so, in any words:
+
+> "skip reviews" · "auto-approve everything" · "don't stop for me on this one"
+
+That holds for the rest of the session. **"let me review this one"** turns it
+back on.
+
+There's no config file and no size threshold, deliberately: that third line
+carries the off-switch every single time, so it's right there at the moment
+you're annoyed by it.
+
+### Keyboard
+
+| Key       | Does                              |
+| --------- | --------------------------------- |
+| `c`       | Comment on the current selection  |
+| `j` / `k` | Next / previous section           |
+| `⌘↵`      | Send a comment or reply           |
+| `esc`     | Cancel the comment you're writing |
+| `a`       | Approve                           |
+
+### Requesting changes
+
+`Request changes` sends the agent off to revise. Round two opens with a **change
+strip** where the decisions used to be: every point you raised, what was done
+about it, and a link straight to the changed text. Points the agent _declined_
+are listed too, with the reason.
+
+You never re-read a document hunting for your own feedback.
+
 ## How it works
 
-A stdlib-only Python server owns all review state and is the only writer. The
-page and the agent both speak HTTP to it, which removes the write race between
-them.
+A Python server owns all review state and is the **only writer**. The page and
+the agent both talk to it over HTTP, which removes the write race between them.
 
 ```
 page   ──▶  POST /comment  /decision  /verdict  /submit
@@ -112,47 +144,59 @@ page   ──▶  POST /comment  /decision  /verdict  /submit
 agent  ──▶  POST /reply  /close
        ◀──  GET  /events?since=N     (long-poll)
 
-server ──▶  review.json               (mirrored on every mutation)
+server ──▶  review.json               (mirrored on every change)
 ```
 
-The interesting part is why an agent can afford to sit there while you read. A
-naive loop of requests would burn a turn every few seconds. Instead the server
-**holds the connection open**:
+### Why the agent can afford to sit there while you read
+
+This is the part worth stealing. A naive implementation polls in a loop and
+burns a turn every few seconds — a twenty-minute review would cost hundreds of
+calls. Instead the server **holds the connection open**:
 
 ```bash
 curl -s --max-time 300 "localhost:7654/events?since=3"
 ```
 
-That call blocks for up to five minutes and returns the instant you do
-something. One request buys five minutes of attentive waiting for effectively
-nothing. **A twenty-minute review with three comments costs about seven calls.**
+That request blocks for up to five minutes and returns the _instant_ you do
+something. One call buys five minutes of attentive waiting for effectively
+nothing.
 
-Comment anchors are quote-based — `prefix` / `exact` / `suffix` — not character
-offsets, which shatter the moment a spec is revised. Threads survive into round
-two, and when a revision genuinely destroys an anchor the thread says
+> **A twenty-minute review with three comments costs about seven calls.**
+
+After four consecutive empty polls the agent stops watching and tells you so —
+it never goes quiet without saying it has.
+
+### Comments survive revision
+
+Anchors are quote-based — `prefix` / `exact` / `suffix` — not character offsets,
+which shatter the moment a spec is edited. Threads carry into round two. And
+when a revision genuinely destroys the quoted text, the thread says
 `text changed` rather than silently drifting onto unrelated prose.
 
-## Failure is not allowed to cost you the spec
+## It can't cost you the spec
 
-Port busy, no browser, malformed annotations — every failure degrades to the
-plain terminal message and the work continues. A review tool that can block a
+Port busy, no browser, malformed annotations — **every failure falls back to the
+plain terminal message and the work continues.** A review tool that can block a
 spec from shipping is worse than no review tool.
 
-Review state lives in `~/.claude/marginalia/<project>/<spec>/`, never inside your
-repo. Nothing to `.gitignore`, no way to commit review chatter by accident. And
-the page is fully self-contained: no CDN, no webfont, no network at runtime. If
-the server dies, the file still opens from disk read-only.
+Two more guarantees:
+
+- **Nothing is written into your repo.** Review state lives in
+  `~/.claude/red-pen/<project>/<spec>/`. No `.gitignore` to edit, no way to
+  commit review chatter by accident.
+- **The page is completely self-contained.** No CDN, no webfont, no network at
+  runtime. If the server dies, the file still opens from disk, read-only.
 
 ## Requirements
 
-Python 3.10+. That is the whole list — no pip installs, no npm installs, every
-asset vendored.
+**Python 3.10+.** That's the whole list. No pip installs, no npm installs, every
+asset vendored into the repo.
 
-Node 20+ only if you want to run the JS test suite.
+Node 20+ only if you want to run the JS tests.
 
 ```bash
 python3 -m unittest discover -s tests   # 122 tests
-node --test "tests/*.test.mjs"          # 12 tests
+node --test "tests/*.test.mjs"          #  12 tests
 ```
 
 ## License
